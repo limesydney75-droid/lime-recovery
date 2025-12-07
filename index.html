@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lime Recovery Agency</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #27ae60;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #2ecc71;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 20px;
+            background: white;
+            margin: 20px;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background: #27ae60;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #1e8449;
+        }
+
+        footer {
+            background: #27ae60;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            margin: 0 10px;
+            font-size: 22px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Lime Recovery Agency</h1>
+    <p>Recovering Value. Restoring Trust.</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#jobs">Job Application</a>
+    <a href="#loan-manager">Loan Manager</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+    <h2>Welcome to Lime Recovery Agency</h2>
+    <p>We are a Kenya-based professional debt recovery and recruitment support agency helping individuals and businesses reclaim outstanding funds and secure reliable staff.</p>
+    <p><strong>📞 WhatsApp:</strong> +254…<br>
+    <strong>📧 Email:</strong> limerecovery@gmail.com<br>
+    <strong>📍 Nairobi, Kenya</strong></p>
+    <a class="btn" href="#contact">REQUEST ASSISTANCE</a>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>Lime Recovery Agency is dedicated to helping businesses and individuals recover overdue payments quickly, confidentially, and professionally. With experience in credit control, collections, and client negotiations, we make the recovery process smooth and effective.</p>
+    <p>We also partner with hiring agencies to support recruitment and staffing needs for companies.</p>
+    <p><strong>Our goal is simple:</strong><br>
+    Get you paid. Get you reliable staff. Protect your finances.</p>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <ul>
+        <li>✔ Debt Recovery & Collections</li>
+        <li>✔ Credit Management</li>
+        <li>✔ Skip Tracing / Debtor Tracking</li>
+        <li>✔ Recruitment & Hiring Support</li>
+        <li>✔ Credit Clean-up & Advisory</li>
+    </ul>
+    <p><strong>Commission-based – No recovery, no fee.</strong></p>
+</section>
+
+<section id="jobs">
+    <h2>Job Application Portal</h2>
+    <p>Apply for open positions or submit your CV for future opportunities.</p>
+
+    <form>
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="text" placeholder="Enter phone number" required>
+
+        <label>Upload CV</label>
+        <input type="file">
+
+        <button class="btn" type="submit">APPLY / SUBMIT</button>
+    </form>
+</section>
+
+<section id="loan-manager">
+    <h2>Loan Manager Tool</h2>
+    <p>Enter loan amount and interest to calculate repayment.</p>
+
+    <label>Loan Amount (Ksh)</label>
+    <input type="number" id="loan">
+
+    <label>Interest Rate (%)</label>
+    <input type="number" id="interest">
+
+    <label>Months</label>
+    <input type="number" id="months">
+
+    <button class="btn" onclick="calculateLoan()">CALCULATE</button>
+
+    <h3 id="loan-output"></h3>
+
+    <script>
+        function calculateLoan() {
+            let loan = document.getElementById("loan").value;
+            let rate = document.getElementById("interest").value / 100 / 12;
+            let months = document.getElementById("months").value;
+
+            let monthly = (loan * rate) / (1 - Math.pow(1 + rate, -months));
+
+            document.getElementById("loan-output").innerText =
+                "Monthly Payment: Ksh " + monthly.toFixed(2);
+        }
+    </script>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <p><strong>📞 WhatsApp:</strong> +254…<br>
+       <strong>📧 Email:</strong> limerecovery@gmail.com<br>
+       <strong>📍 Based in Kenya — Serving nationwide</strong></p>
+
+    <form>
+        <label>Your Message</label>
+        <textarea rows="5" placeholder="Type your message"></textarea>
+        <button class="btn">SEND US A MESSAGE</button>
+    </form>
+
+    <div class="social-icons">
+        <h3>Follow Us</h3>
+        <a href="https://facebook.com" target="_blank">📘</a>
+        <a href="https://instagram.com" target="_blank">📸</a>
+        <a href="https://twitter.com" target="_blank">🐦</a>
+        <a href="https://linkedin.com" target="_blank">🔗</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Lime Recovery Agency — All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
